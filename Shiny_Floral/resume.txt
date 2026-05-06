@@ -1,0 +1,173 @@
+TAL5IS EL PROJET - SHINY & FLORAL
+=================================
+
+Hedha projet Django mta3 boutique accessoires.
+Fih zouz roles:
+- Admin: yzed, ybadel, yfasakh, ylawwej 3al produits.
+- User: ychouf produits, ya3mel commandes, ychouf commandes mte3ou.
+
+Base de donnees:
+- SQLite (fichier: db.sqlite3)
+
+Stack:
+- Django
+- HTML + Bootstrap
+- CSS custom
+
+
+1) Fichiers Python (backend)
+----------------------------
+
+manage.py
+- Entry point mta3 Django (runserver, migrate, createsuperuser, etc).
+
+shop/__init__.py
+- Fichier vide standard mta3 package Django project.
+
+shop/settings.py
+- Config generale:
+  - INSTALLED_APPS
+  - DATABASES (SQLite)
+  - TEMPLATES
+  - STATIC
+  - LOGIN redirects
+
+shop/urls.py
+- Routing principal:
+  - django-admin/
+  - routes mta3 app store
+
+shop/asgi.py
+- ASGI config lel deploy async.
+
+shop/wsgi.py
+- WSGI config lel deploy classique.
+
+store/__init__.py
+- Fichier package mta3 app store.
+
+store/apps.py
+- Config app "store".
+
+store/models.py
+- Models mta3 data:
+  - Product (name, price, image_url, created_at)
+  - Order (user, product, quantity, created_at)
+
+store/forms.py
+- Forms mta3:
+  - LoginForm
+  - SignUpForm
+  - ProductForm
+  - OrderForm
+
+store/views.py
+- Logic mta3 pages:
+  - home
+  - login / signup / logout
+  - dashboard redirect (admin vs user)
+  - admin dashboard + CRUD produits
+  - product list
+  - place order
+  - my orders
+
+store/urls.py
+- Routes mta3 app store (home/login/signup/products/admin-dashboard/...).
+
+store/admin.py
+- Enregistrement models fel Django admin panel.
+
+store/migrations/__init__.py
+- Fichier standard migrations package.
+
+store/migrations/0001_initial.py
+- Migration loula (creation tables Product w Order).
+
+
+2) Templates HTML (frontend)
+----------------------------
+
+templates/base.html
+- Layout principal:
+  - navbar
+  - links login/signup/logout
+  - messages
+  - block content
+
+templates/store/home.html
+- Page accueil:
+  - hero section
+  - logo
+  - CTA buttons
+  - inspiration images
+  - derniers accessoires
+  - sections info
+
+templates/store/login.html
+- Form login.
+
+templates/store/signup.html
+- Form sign up lel user.
+
+templates/store/product_list.html
+- Catalogue produits:
+  - affichage cards
+  - search
+  - commander (si user connecté)
+
+templates/store/my_orders.html
+- Liste commandes mta3 user.
+
+templates/store/admin_dashboard.html
+- Dashboard admin:
+  - liste produits
+  - search
+  - modal ajout produit
+  - boutons edit/delete
+
+templates/store/product_edit.html
+- Form modification produit.
+
+templates/store/product_delete.html
+- Confirmation suppression produit.
+
+
+3) Fichiers style/static
+------------------------
+
+static/css/style.css
+- Style global mta3 site:
+  - couleurs theme
+  - navbar
+  - hero/cards/buttons
+  - background image
+  - sections design mta3 accueil/catalogue
+
+static/images/logo.png
+- Logo officiel mta3 marque.
+
+
+4) Requirements
+---------------
+
+requirements.txt
+- Dependencies Python (Django).
+
+
+5) Kifeh ykhdem flow
+--------------------
+
+1. Zayer yd5ol home.
+2. Ya3mel login/signup.
+3. Ken admin -> admin dashboard.
+4. Ken user -> catalogue produits.
+5. User ya3mel commande.
+6. Commande tet5azen fel SQLite.
+
+
+6) Mlahdhat sghira
+------------------
+
+- Projet mهيكل behi b separation:
+  models / views / forms / urls / templates / static.
+- Tnajjem tzid features zeda kima panier, paiement, profile user, filtering akther.

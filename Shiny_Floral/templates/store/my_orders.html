@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="h4 mb-3">My Orders</h2>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.product.name }}</td>
+                <td>{{ order.product.price }} TND</td>
+                <td>{{ order.quantity }}</td>
+                <td>{{ order.total }} TND</td>
+                <td>{{ order.created_at|date:"d/m/Y H:i" }}</td>
+                <td>
+                    <form method="post" action="{% url 'order_delete' order.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No orders.</td>
+            </tr>
+            <tr>
+                
+                
+                <td colspan="4"></td>
+               
+                <td class="text-end"><strong>Total: {{ total_price }} TND</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        {% if orders %}
+        <tfoot>
+            
+            <tr>
+                
+                <td colspan="4"></td>
+               
+                <td class="text-end"><strong>Total: {{ total_price }} TND</strong></td>
+                <td></td>
+            </tr>
+        </tfoot>
+        {% endif %}
+    </table>
+</div>
+{% endblock %}

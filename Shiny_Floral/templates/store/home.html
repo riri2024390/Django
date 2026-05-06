@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="hero-wrap">
+    <div class="hero-card hero-card--wide text-center">
+        <h1 class="mb-2">Welcome to R's Shiny & Floral</h1>
+        <p class="lead mb-4">Discover elegance, charm, and timeless style in every accessory.
+                   Let's make your moments shine!</p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+            <a class="btn app-main-btn btn-lg" href="{% url 'login' %}">Login</a>
+            <a class="btn btn-outline-light btn-lg hero-ghost-btn" href="{% url 'product_list' %}">Explore catalog</a>
+        </div>
+    </div>
+</section>
+
+<section class="mt-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 m-0">Accessory inspiration</h2>
+        <span class="small text-muted">Trending style</span>
+    </div>
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="inspo-tile">
+                <img src="https://i.pinimg.com/736x/75/21/33/75213367bbafed1e0348dd22c370d8ec.jpg" alt="Bracelet chic">
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="inspo-tile">
+                <img src="https://i.pinimg.com/736x/f4/52/aa/f452aafa497cdf86b8a3308c5aafe5f6.jpg" alt="Elegant necklace">
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="inspo-tile">
+                <img src="https://i.pinimg.com/1200x/c1/c7/c1/c1c7c116397a8d4029296b26fe161f85.jpg" alt="Fashion accessories">
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="inspo-tile">
+                <img src="https://i.pinimg.com/1200x/79/3f/f2/793ff22b39190c2950e6fa6d0380bc44.jpg" alt="Modern rings">
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if products %}
+<section class="mt-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 m-0">Latest accessories</h2>
+        <a class="text-decoration-none app-primary-link" href="{% url 'product_list' %}">View all</a>
+    </div>
+    <div class="row g-3">
+        {% for product in products %}
+        <div class="col-12 col-md-4">
+            <div class="card product-card">
+                <img src="{{ product.image_url }}" class="card-img-top product-image" alt="{{ product.name }}">
+                <div class="card-body">
+                    <h5 class="card-title mb-1">{{ product.name }}</h5>
+                    <p class="card-text text-muted mb-3">{{ product.price }} TND</p>
+                    <a class="btn btn-sm app-main-btn w-100" href="{% url 'product_list' %}">Order</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="mt-5">
+    <div class="row g-3">
+        <div class="col-12 col-md-4">
+            <div class="info-card">
+                <div class="info-icon">1</div>
+                <h3 class="h6 mt-3">Choose</h3>
+                <p class="mb-0">Browse accessories and search by name.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="info-card">
+                <div class="info-icon">2</div>
+                <h3 class="h6 mt-3">Order</h3>
+                <p class="mb-0">Enter the quantity and save your order.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="info-card">
+                <div class="info-icon">3</div>
+                <h3 class="h6 mt-3">Track</h3>
+                <p class="mb-0">Find your orders in "My orders".</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mt-5 mb-2">
+    <div class="why-card p-4">
+        <h2 class="h5 mb-2">Why Shiny & Floral?</h2>
+        <p class="mb-0">Simple admin management and a clear experience for users. Images by link, SQLite storage, and fast search.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Shewy&display=swap');
+
+:root {
+    --app-bg: #fff7fb;
+    --app-surface: #ffffff;
+    --app-primary: #a14578;
+    --app-primary-dark: #7f315c;
+    --app-accent: #f4c7d9;
+    --app-text: #2f2230;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Shewy', cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 0.95rem;
+    background:
+        linear-gradient(rgba(255, 248, 252, 0.4), rgba(248, 244, 255, 0.4)),
+        url("../images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--app-text);
+}
+
+main.container {
+    flex: 1;
+}
+
+.app-navbar {
+    background: linear-gradient(90deg, #e16ca8 0%, #f9c7dd 100%);
+}
+
+
+
+.brand-logo {
+    width: 60px;
+    height: 60px;
+ 
+    object-fit: cover;
+    
+}
+
+.navbar-brand span {
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.app-main-btn {
+    background-color: var(--app-primary);
+    border-color: var(--app-primary);
+    color: #fff;
+}
+
+.app-main-btn:hover {
+    background-color: var(--app-primary-dark);
+    border-color: var(--app-primary-dark);
+    color: #fff;
+}
+
+.app-logout-btn {
+    background-color: #f57ba1;
+    border-color: #f57ba1;
+    color: #fff;
+}
+
+.app-logout-btn:hover {
+    background-color: #d15382;
+    border-color: #d15382;
+    color: #fff;
+}
+
+.app-outline-btn {
+    border-color: #f3d9e5;
+    color: #fff;
+}
+
+.hero-card {
+    background: var(--app-surface);
+    border: 1px solid #f0dbe5;
+    border-radius: 18px;
+    padding: 3rem 1.5rem;
+    box-shadow: 0 10px 30px rgba(130, 73, 112, 0.12);
+}
+
+.hero-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.card {
+    border: 1px solid #eddbe5;
+    box-shadow: 0 8px 24px rgba(120, 77, 107, 0.08);
+}
+
+.product-image {
+    height: 220px;
+    object-fit: cover;
+}
+
+.hero-wrap {
+    padding: 10px 0 2px;
+}
+
+.hero-card--wide {
+    max-width: 980px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-card--wide::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: radial-gradient(circle at 20% 0%, rgba(161, 69, 120, 0.25), transparent 55%),
+        radial-gradient(circle at 90% 30%, rgba(244, 199, 217, 0.35), transparent 50%),
+        radial-gradient(circle at 40% 100%, rgba(127, 49, 92, 0.18), transparent 55%);
+    pointer-events: none;
+}
+
+.hero-card--wide > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-ghost-btn {
+    border-color: rgba(244, 199, 217, 0.8);
+    color: #2f2230;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.hero-ghost-btn:hover {
+    border-color: rgba(161, 69, 120, 0.8);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.app-primary-link {
+    color: var(--app-primary);
+    font-weight: 600;
+}
+
+.app-primary-link:hover {
+    color: var(--app-primary-dark);
+}
+
+.product-card {
+    border-radius: 16px;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 45px rgba(120, 77, 107, 0.16);
+}
+
+.info-card {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #f0dbe5;
+    padding: 1.25rem 1.1rem;
+    height: 100%;
+}
+
+.info-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(161, 69, 120, 0.15), rgba(244, 199, 217, 0.45));
+    border: 1px solid rgba(161, 69, 120, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--app-primary-dark);
+}
+
+.why-card {
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(244, 199, 217, 0.35), rgba(161, 69, 120, 0.12));
+    border: 1px solid #f0dbe5;
+}
+
+.inspo-tile {
+    height: 210px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(120, 77, 107, 0.14);
+    border: 1px solid #eddbe5;
+}
+
+.inspo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 220ms ease;
+}
+
+.inspo-tile:hover img {
+    transform: scale(1.05);
+}
+
+.catalog-header {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #ecd8e3;
+    border-radius: 14px;
+    padding: 1rem;
+}
+
+.app-footer {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #e16ca8 0%, #f9c7dd 100%);
+    text-align: left;
+    z-index: 1000;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
